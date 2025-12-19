@@ -1,0 +1,6 @@
+#lang racket
+
+(define (mystery-iter n sum)
+  (cond ((= n 0) 0)
+        ((= n 1) 1)
+        (else (mystery-iter (- n 1) sum))))

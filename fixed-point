@@ -1,0 +1,33 @@
+#lang racket
+
+(define tolerance 0.00001)
+
+(define (fixed-point f first-guess)
+  (define count 0)
+  (define (good-enough? var1 var2)
+    (< (abs (- var1 var2))
+       tolerance))
+  (define (try guess)
+    (set! count (+ count 1))
+    (display count)
+    (display ": ")
+    (display guess)
+    (newline)
+    (let ((next (f guess)))
+      (if (good-enough? guess next)
+          next
+          (try next))))
+  (try first-guess))
+
+(fixed-point cos 1.0)
+
+(define (square-root x)
+  (fixed-point (lambda (y) (/ (+ y (/ x y)) 2)) 1.0))
+
+(square-root 100)
+
+(fixed-point (lambda (x) (+ 1 (/ 1 x))) 1.0)
+
+(fixed-point (lambda (x) (/ 3 (log x))) 2.0)
+
+(fixed-point (lambda (x) (/ (+ x (/ 3 (log x))) 2)) 2.0)

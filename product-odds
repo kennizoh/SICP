@@ -1,0 +1,14 @@
+#lang racket
+
+(define (product-odds n)
+  (exp (products-odds-helper n 0)))
+
+(define (products-odds-helper n log-prod)
+  (cond ((<= n 0) log-prod)
+        ((even? n) (products-odds-helper (- n 1) log-prod))
+        (else (products-odds-helper (- n 2) (+ (log n) log-prod)))
+        ))
+
+(product-odds 301)
+(product-odds 7)
+(product-odds 2)

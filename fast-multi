@@ -1,0 +1,24 @@
+#lang racket
+
+(define (double x)
+  (+ x x))
+
+(define (halve x)
+  (halve-helper x 0)
+  )
+
+(define (halve-helper x count)
+    (if (< x 2)
+        count
+        (halve-helper (- x 2) (+ count 1))))
+
+(define (iseven? x)
+  (= (remainder x 2) 0))
+
+(define (fast-multi a b)
+  (cond ((= b 0) 0)
+        ((not (iseven? b)) (+ a (fast-multi a (- b 1))))
+        (else (fast-multi (double a) (halve b)))))
+
+(fast-multi 9 9)
+(fast-multi 10 10)

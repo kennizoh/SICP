@@ -1,0 +1,57 @@
+#lang racket
+
+
+
+(define (sum term a next b)
+   (define (iter a result)
+      (if (> a b)
+          result
+          (iter (next a) (+ result (term a)))))
+   (iter a 0))
+
+(define (inc x)
+  (+ x 1))
+
+(define (cube x)
+  (* x x x))
+
+(sum cube 1 inc 10)
+
+(define (identity x) x)
+(define (sum-intergers a b)
+  (sum identity a inc b))
+
+(sum-intergers 1 10)
+
+; Exercise 1.29
+
+;term: yk = f(a + k(b-a)/n)
+
+
+; incrementing terms by 1
+
+; Simpson's Rule Template
+(define (simpson f a b n)
+  ; TODO: Calculate h (step size)
+  (define h (/ (- b a) n))
+  
+  ; TODO: Define coefficient function
+  ; Takes k, returns 1, 2, or 4 based on position
+  (define (coeff k)
+    (cond ((or (= k 0) (= k n)) 1)  ; if k is 0 or n, return 1
+          ((odd? k) 4)  ; if k is odd, return 4
+          (else 2))) ; otherwise (even), return 2
+  
+  ; TODO: Define term function
+  ; Takes k, returns coefficient(k) * f(a + k*h)
+  (define (term k)
+    (* (coeff k)
+       (f (+ a (* k h)))))
+  
+  ; TODO: Multiply the sum by h/3
+  (* (/ h 3)
+     (sum term 0 inc n)))  ; sum from 0 to n
+
+; Test it
+(simpson cube 0 1 100)
+(simpson cube 0 1 1000)

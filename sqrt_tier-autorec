@@ -1,0 +1,25 @@
+#lang racket
+(define (square a)
+  (* a a))
+
+(define (quotient x guess)
+  (/ x guess))
+
+(define (improve guess x)
+  (/ (+ guess (quotient x guess)) 2)
+  )
+
+(define (good-enough? guess x)
+(< (abs (- (square guess) x)) 0.000000001))
+
+(define (sqrt-tier guess x)
+  (if (good-enough? guess x)
+      guess
+      (sqrt-tier (improve guess x)x)
+      )
+  )
+
+(define (sqrt x)
+  (sqrt-tier 1.0 x))
+
+(sqrt 100)

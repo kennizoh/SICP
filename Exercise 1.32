@@ -1,0 +1,18 @@
+#lang racket
+
+(define (accumalate combiner null-value term a next b)
+  (if (> a b)
+      null-value
+      (combiner (term a)
+                (accumalate combiner null-value term (next a) next b))))
+
+(define (accumalate-iter combiner null-value term a next b)
+  (if (> a b)
+      null-value
+      (accumalate-iter combiner (combiner null-value (term a)) term (next a) next b)))
+
+(accumalate + 0 term a next b)
+(accumalate * 1 term a next b)
+
+(accumalate-iter + 0 term a next b)
+(accumalate-iter * 1 term a next b)

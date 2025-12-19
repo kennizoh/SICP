@@ -1,0 +1,10 @@
+#lang racket
+
+(define (dec a)
+  (- a 1))
+
+(define (* a b)
+  (if (= a 0) 0
+      (+ (* (dec a) b) b)))
+
+(* 3 4)

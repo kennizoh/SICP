@@ -1,0 +1,24 @@
+#lang racket
+
+(define (smallest-divisor x)
+  (smallest-divisor-helper x 3))
+
+(define (smallest-divisor-helper x n)
+  (cond ((= x 0) 0)
+        ((even? x) 2)
+        ((= (remainder x n) 0) n)
+        ((< (sqr n) x) (smallest-divisor-helper x (+ n 2)))
+        (else x)))
+
+(smallest-divisor 0)
+(smallest-divisor 1)
+(smallest-divisor 2)
+(smallest-divisor 5)
+(smallest-divisor 101)
+(smallest-divisor 999)
+(smallest-divisor 57)
+(smallest-divisor 143)
+
+(smallest-divisor 199)
+(smallest-divisor 1999)
+(smallest-divisor 19999)

@@ -1,0 +1,13 @@
+#lang racket
+
+(define (cont-frac n d k)
+  (define (frac i)
+    (if (= i k)
+        (/ (n i) (d i))                    ; base case: last term
+        (/ (n i) (+ (d i) (frac (+ i 1))))))  ; recursive case
+  (frac 1))
+
+; Test with golden ratio
+(cont-frac (lambda (i) 1.0)
+           (lambda (i) 1.0)
+           11)

@@ -1,0 +1,43 @@
+#lang racket
+
+(define (dec a)
+  (- a 1))
+
+(define (expt base exp)
+  (if (= exp 0) 1
+      (* (expt base (dec exp)) base)
+      ))
+
+(expt 5 0)
+
+(define (factorial n)
+  (if (= n 1) 1
+      (* n (factorial (dec n)))
+      ))
+
+(factorial 5)
+
+(define (fib n)
+  (cond ((= n 1) 1)
+        ((= n 0) 0)
+      (else (+ (fib (- n 1)) (fib (- n 2))))
+      ))
+
+(fib 6)
+
+(define (is-even? n)
+  (cond ((= n 0) #t)
+        ((= n 1) #f)
+        (else (is-even? (- n 2)))
+        ))
+
+(is-even? 6)
+(is-even? 7)
+
+
+(define (gcd a b)
+  (if (= b 0)
+      a
+      (gcd b (remainder a b))))
+
+(gcd 48 18)

@@ -1,0 +1,25 @@
+#lang racket
+
+(define (even? x)
+  (= (remainder x 2) 0))
+
+(define (sum-evens n)
+  (sum-evens-helper n))
+
+(define (sum-evens-helper n)
+  (cond ((= n 0) 0)
+        ((not (even? n)) (sum-evens-helper (- n 1)))
+        (else (+ n (sum-evens-helper (- n 2))))
+        ))
+
+(define (sum-evens-iter n)
+  (sums-evens-iter-helper n 0))
+
+(define (sums-evens-iter-helper n sum)
+  (cond ((= n 0) sum)
+        ((not (even? n)) (sums-evens-iter-helper (- n 1) sum))
+        (else (sums-evens-iter-helper (- n 2) (+ sum n)))
+        ))
+
+(sum-evens-iter 7)
+(sum-evens 7)

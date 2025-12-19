@@ -1,0 +1,34 @@
+#lang racket
+ 
+(define (product term a next b)
+  (if (> a b)
+      1
+      (* (term a)
+         (product term (next a) next b))))
+
+(define (product-iter term a next b result)
+  (if (> a b)
+      result
+      (product-iter term (next a) next b (* result (term a)))))
+
+; For position k (starting from 1):
+(define (numerator k)
+  (if (odd? k)
+      (+ k 1)           ; odd k: k+1
+      (+ k 2)))         ; even k: k+2
+
+(define (denominator k)
+  (if (odd? k)
+      (+ k 2)           ; odd k: k+2
+      (+ k 1)))         ; even k: k+1
+
+(define (myquotient k)
+  (/ (numerator k) (denominator k) 1.0))
+
+(define (inc x)
+  (+ x 1))
+  
+(* 4 (product myquotient 1 inc 1000000))
+
+(* 4 (product-iter myquotient 1 inc 100000000 1))
+

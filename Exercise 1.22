@@ -1,0 +1,50 @@
+#lang sicp
+
+;; Search for primes starting from n, finding count primes
+(define (search-for-primes n count)
+  (cond ((= count 0) (newline) (display "Done"))
+        ((even? n) (search-for-primes (+ n 1) count))
+        (else (timed-prime-test n)
+              (if (prime? n)
+                  (search-for-primes (+ n 2) (- count 1))
+                  (search-for-primes (+ n 2) count)))))
+
+(define (timed-prime-test n)
+  (newline)
+  (display n)
+  (start-prime-test n (runtime)))
+
+(define (start-prime-test n start-time)
+  (if (prime? n)
+      (report-prime (- (runtime) start-time))))
+
+(define (report-prime elapsed-time)
+  (display " *** ")
+  (display elapsed-time))
+
+;; Prime test using Fermat's test
+(define (prime? n)
+  (fast-prime? n 10))  ; Run 10 tests
+
+(define (fast-prime? n times)
+  (cond ((= times 0) true)
+        ((fermat-test n) (fast-prime? n (- times 1)))
+        (else false)))
+
+(define (fermat-test n)
+  (define (try-it a)
+    (= (expmod a n n) a))
+  (try-it (+ 1 (random (- n 1)))))
+
+(define (expmod base exp m)
+  (cond ((= exp 0) 1)
+        ((even? exp)
+         (remainder (square (expmod base (/ exp 2) m)) m))
+        (else
+         (remainder (* base (expmod base (- exp 1) m)) m))))
+
+(define (square x) (* x x))
+
+;; Usage:
+;; Find 3 primes starting from 1000
+(search-for-primes 1000000000 3)

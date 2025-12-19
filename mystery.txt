@@ -1,0 +1,1 @@
+This looks like the Fibonacci function, it is tree recursion and i think it blows out really fast. The stack is always expanding into 2 branches with each cycle so i would say this will probably do exponential time and exponential space growth as n increases.  (mystery 5) calls mystery a ridiculous 15 times when building the stack

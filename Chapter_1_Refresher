@@ -1,2 +1,50 @@
 #lang racket
 
+(define (sum term a next b)
+  (if (> a b)
+      0
+      (+ (term a)
+         (sum term (next a) next b))))
+
+(define (accumalate combine null-value term a next b)
+  (if (> a b)
+      null-value
+      (combine (term a)
+                (accumalate combine null-value term (next a) next b))
+       ))
+
+(define (sum-accumalate term a next b)
+  (accumalate + 0 term a next b))
+
+(define (sum-sqr a b)
+  (sum-accumalate (lambda (x) (* x x))
+                  a
+                  (lambda (y) (+ y 1))
+                  b))
+
+(define (sum-sqr-direct a b)
+  (sum sqr a (lambda (x) (+ x 1)) b))
+
+(sum-sqr 1 5)
+(sum-sqr-direct 1 5)
+
+(define (inc x)
+  (+ x 1))
+
+
+
+(define (sum-integers a b)
+  (accumalate + 0 identity a inc b))
+
+(sum-integers 1 10)
+
+(define (product-integers a b)
+  (accumalate * 1 identity a inc b))
+
+(product-integers 1 5)
+
+
+(define (compose f g)
+(lambda (x) (f (g x))))
+
+((compose sqr sqr) 5)
